@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Interactive Graphics Assessment</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        padding: 20px;
+    }
+
+    h2 {
+        margin-top: 40px;
+    }
+
+    svg, canvas {
+        border: 1px solid #333;
+        margin-top: 10px;
+        background: #fff;
+    }
+
+    .svg-shape {
+        transition: fill 0.3s, transform 0.3s;
+        cursor: pointer;
+    }
+
+    .svg-shape:hover {
+        transform: scale(1.1);
+        fill: orange;
+    }
+
+    .venue-section:hover {
+        fill: #ffd54f;
+    }
+</style>
+</head>
+<body>
+
+<h1>Interactive Graphics with SVG & Canvas</h1>
+
+
+<h2>Task 1: SVG Interactive Shapes</h2>
+
+<svg width="500" height="400">
+    <!-- Circle -->
+    <circle cx="100" cy="100" r="40" fill="blue"
+        class="svg-shape"
+        onclick="alert('Circle')" />
+
+    <!-- Rectangle -->
+    <rect x="200" y="70" width="100" height="60" fill="green"
+        class="svg-shape"
+        onclick="alert('Rectangle')" />
+
+    <!-- Polygon -->
+    <polygon points="350,150 400,80 450,150"
+        fill="red"
+        class="svg-shape"
+        onclick="alert('Polygon')" />
+</svg>
+
+
+<h2>Task 2: Canvas Drawing</h2>
+
+<canvas id="canvasDrawing" width="600" height="400"></canvas>
+
+<h2>Task 3: SVG Venue Map</h2>
+
+<svg width="500" height="300">
+    <rect x="50" y="50" width="150" height="80" fill="#90caf9"
+        class="venue-section"
+        onclick="showVenue('Stage', 'Capacity: 100')" />
+
+    <rect x="250" y="50" width="180" height="80" fill="#a5d6a7"
+        class="venue-section"
+        onclick="showVenue('VIP Seating', 'Capacity: 50')" />
+
+    <rect x="50" y="160" width="150" height="80" fill="#ce93d8"
+        class="venue-section"
+        onclick="showVenue('General Seating', 'Capacity: 200')" />
+
+    <rect x="250" y="160" width="180" height="80" fill="#ffccbc"
+        class="venue-section"
+        onclick="showVenue('Exit Area', 'Emergency Exit')" />
+</svg>
+
+
+<h2>Task 4: Speaker Badge (Canvas)</h2>
+
+<canvas id="badgeCanvas" width="350" height="200"></canvas>
+
+
+<h2>Task 5: SVG Interactive Bar Chart</h2>
+
+<svg width="500" height="300">
+    <!-- Bar 1 -->
+    <rect x="50" y="150" width="60" height="100" fill="#42a5f5"
+        class="svg-shape"
+        onclick="alert('Sales: 40')">
+        <title>40</title>
+    </rect>
+
+    <!-- Bar 2 -->
+    <rect x="150" y="100" width="60" height="150" fill="#66bb6a"
+        class="svg-shape"
+        onclick="alert('Sales: 60')">
+        <title>60</title>
+    </rect>
+
+    <!-- Bar 3 -->
+    <rect x="250" y="60" width="60" height="190" fill="#ef5350"
+        class="svg-shape"
+        onclick="alert('Sales: 80')">
+        <title>80</title>
+    </rect>
+</svg>
+
+
+<h2>Task 6: Canvas Dynamic Pattern</h2>
+
+<canvas id="patternCanvas" width="600" height="300"></canvas>
+
+<script>
+
+const canvas1 = document.getElementById("canvasDrawing");
+const ctx1 = canvas1.getContext("2d");
+
+// Sun
+ctx1.beginPath();
+ctx1.arc(300, 200, 50, 0, Math.PI * 2);
+ctx1.fillStyle = "yellow";
+ctx1.fill();
+
+// Rays
+for (let i = 0; i < 12; i++) {
+    const angle = (i * Math.PI) / 6;
+    ctx1.beginPath();
+    ctx1.moveTo(300, 200);
+    ctx1.lineTo(
+        300 + Math.cos(angle) * 100,
+        200 + Math.sin(angle) * 100
+    );
+    ctx1.stroke();
+}
+
+// Ground
+ctx1.fillStyle = "green";
+ctx1.fillRect(0, 300, 600, 100);
+
+
+function showVenue(name, info) {
+    alert(name + "\n" + info);
+}
+
+
+const badgeCanvas = document.getElementById("badgeCanvas");
+const badgeCtx = badgeCanvas.getContext("2d");
+
+const speakerName = "Jane Doe";
+const speakerRole = "Keynote Speaker";
+
+// Background
+badgeCtx.fillStyle = "#1976d2";
+badgeCtx.fillRect(0, 0, 350, 200);
+
+// Text
+badgeCtx.fillStyle = "#fff";
+badgeCtx.font = "20px Arial";
+badgeCtx.fillText(speakerName, 20, 80);
+
+badgeCtx.font = "16px Arial";
+badgeCtx.fillText(speakerRole, 20, 120);
+
+badgeCtx.beginPath();
+badgeCtx.arc(300, 50, 25, 0, Math.PI * 2);
+badgeCtx.fillStyle = "#ffeb3b";
+badgeCtx.fill();
+
+
+const patternCanvas = document.getElementById("patternCanvas");
+const pCtx = patternCanvas.getContext("2d");
+
+let colorToggle = false;
+
+function drawPattern() {
+    pCtx.clearRect(0, 0, patternCanvas.width, patternCanvas.height);
+
+    for (let i = 0; i < 20; i++) {
+        pCtx.beginPath();
+        pCtx.arc(
+            Math.random() * 600,
+            Math.random() * 300,
+            10 + Math.random() * 20,
+            0,
+            Math.PI * 2
+        );
+        pCtx.fillStyle = colorToggle ? "purple" : "teal";
+        pCtx.fill();
+    }
+}
+
+patternCanvas.addEventListener("click", () => {
+    colorToggle = !colorToggle;
+    drawPattern();
+});
+
+drawPattern();
+</script>
+
+</body>
+</html>
